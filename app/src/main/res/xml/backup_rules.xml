@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: back up your history, skip the re-downloadable street data. -->
+<full-backup-content>
+    <include domain="database" path="explore.db" />
+    <exclude domain="database" path="streets.db" />
+    <exclude domain="database" path="streets.db-wal" />
+    <exclude domain="database" path="streets.db-shm" />
+    <exclude domain="file" path="streets.geojson" />
+</full-backup-content>

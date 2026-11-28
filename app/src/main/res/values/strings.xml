@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fog Explorer</string>
+    <string name="start_exploring">Start exploring</string>
+    <string name="stop_exploring">Stop</string>
+    <string name="stop">Stop</string>
+    <string name="center_on_me">Center on me</string>
+    <string name="download_streets">Download Singapore streets (one time)</string>
+
+    <string name="streets_line">Streets %1$.1f%% walked · %2$.1f of %3$s km</string>
+    <string name="streets_missing">Streets: not downloaded yet</string>
+    <string name="area_line">Area %1$.1f%% explored · %2$s blocks cleared</string>
+    <string name="area_line_no_streets">Fog cleared: %1$s blocks (25 m each)</string>
+
+    <string name="waiting_for_gps">Waiting for GPS… step outside for a better signal</string>
+    <string name="gps_off">Location is off. Turn on Location in quick settings.</string>
+    <string name="gps_weak">GPS weak (±%1$d m), not counting yet</string>
+    <string name="gps_good">Exploring · GPS ±%1$d m</string>
+    <string name="outside_singapore">You\'re outside Singapore, so nothing is being counted</string>
+    <string name="no_fix_yet">No location yet. Tap Start exploring first.</string>
+    <string name="need_location">Precise location is needed to clear the fog.</string>
+
+    <string name="channel_name">Exploring</string>
+    <string name="notification_title">Exploring Singapore</string>
+    <string name="notification_text">The fog clears as you move. Tap Stop when you\'re done.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FogExplorer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">#1F6FEB</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondaryContainer">#DDE7FF</item>
+        <item name="colorOnSecondaryContainer">#0B2A66</item>
+    </style>
+</resources>

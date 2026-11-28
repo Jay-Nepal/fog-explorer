@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and newer: back up your history, skip the re-downloadable street data. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="database" path="explore.db" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="database" path="explore.db" />
+    </device-transfer>
+</data-extraction-rules>

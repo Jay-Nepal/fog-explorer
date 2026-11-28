@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- soft fog bands -->
+    <path android:fillColor="#33FFFFFF" android:pathData="M24,70h60a5,5 0,0 1,0 10h-60a5,5 0,0 1,0 -10z"/>
+    <path android:fillColor="#22FFFFFF" android:pathData="M30,82h48a4,4 0,0 1,0 8h-48a4,4 0,0 1,0 -8z"/>
+    <!-- location pin -->
+    <path android:fillColor="#2BD67B" android:fillType="evenOdd"
+        android:pathData="M54,24c-9.4,0 -17,7.6 -17,17c0,12.75 17,30 17,30s17,-17.25 17,-30c0,-9.4 -7.6,-17 -17,-17zM54,47a6,6 0,1 1,0 -12a6,6 0,1 1,0 12z"/>
+</vector>
