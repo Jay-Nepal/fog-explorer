@@ -5,7 +5,7 @@
     <string name="stop_exploring">Stop</string>
     <string name="stop">Stop</string>
     <string name="center_on_me">Center on me</string>
-    <string name="download_streets">Download Singapore streets (one time)</string>
+    <string name="download_streets">Load Singapore streets</string>
 
     <string name="streets_line">Streets %1$.1f%% walked · %2$.1f of %3$s km</string>
     <string name="streets_missing">Streets: not downloaded yet</string>

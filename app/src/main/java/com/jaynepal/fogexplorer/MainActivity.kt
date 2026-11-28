@@ -131,6 +131,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         collectState()
+
+        // Street data ships inside the app, so load it straight away on first launch.
+        if (!Tracker.stats.value.streetsReady && !Tracker.importing.value && StreetImporter.hasBundled(this)) {
+            Tracker.startImport()
+        }
     }
 
     // ---- Map layers -------------------------------------------------------

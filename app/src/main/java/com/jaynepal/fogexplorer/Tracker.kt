@@ -206,7 +206,7 @@ object Tracker {
     fun startImport() {
         if (importing.value) return
         importing.value = true
-        importStatus.value = "Starting download…"
+        importStatus.value = "Loading Singapore streets…"
         scope.launch(Dispatchers.IO) {
             try {
                 StreetImporter.run(app, streets) { importStatus.value = it }
@@ -216,7 +216,7 @@ object Tracker {
                 streetsVersion.value++
                 visitedVersion.value++
             } catch (e: Exception) {
-                importStatus.value = "Download failed (${e.message ?: e.javaClass.simpleName}). Tap Download to retry."
+                importStatus.value = "Couldn't load streets (${e.message ?: e.javaClass.simpleName}). Tap Load to try again."
             } finally {
                 importing.value = false
             }

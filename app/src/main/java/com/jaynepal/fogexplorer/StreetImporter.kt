@@ -12,9 +12,10 @@ import java.io.InputStreamReader
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import java.util.zip.GZIPInputStream
 
 /**
- * Downloads Singapore's named streets from OpenStreetMap (one Overpass query),
+ * Loads Singapore's named streets (from OpenStreetMap, packed into the app),
  * splits them into points every [STEP_M] metres and saves them on the phone.
  */
 object StreetImporter {
@@ -41,18 +42,40 @@ object StreetImporter {
 
     fun geoJsonFile(ctx: Context) = File(ctx.filesDir, "streets.geojson")
 
+    /** Street data packed into the app at build time (see .github/workflows/refresh-streets.yml). */
+    const val BUNDLED_ASSET = "sg-streets.json.gz"
+
+    fun hasBundled(ctx: Context) = try {
+        ctx.assets.open(BUNDLED_ASSET).close()
+        true
+    } catch (e: IOException) {
+        false
+    }
+
     fun run(ctx: Context, db: StreetDb, progress: (String) -> Unit) {
-        var lastError: Exception? = null
+        val bundled = try {
+            ctx.assets.open(BUNDLED_ASSET)
+        } catch (e: IOException) {
+            null
+        }
+        if (bundled != null) {
+            progress("Unpacking Singapore streets…")
+            GZIPInputStream(BufferedInputStream(bundled, 64 * 1024)).use { importStream(ctx, db, it, progress) }
+            return
+        }
+
+        // Fallback: ask OpenStreetMap directly (slow and sometimes refused).
+        val errors = ArrayList<String>()
         for ((i, url) in ENDPOINTS.withIndex()) {
             try {
-                if (i > 0) progress("First server was busy, trying another…")
+                if (i > 0) progress("That server didn't answer, trying another…")
                 importFrom(ctx, db, url, progress)
                 return
             } catch (e: Exception) {
-                lastError = e
+                errors += "${URL(url).host}: ${e.message ?: e.javaClass.simpleName}"
             }
         }
-        throw lastError ?: IOException("Download failed")
+        throw IOException(errors.joinToString("; "))
     }
 
     private class CountingStream(input: InputStream) : FilterInputStream(input) {
@@ -77,11 +100,19 @@ object StreetImporter {
         try {
             conn.outputStream.use { it.write(("data=" + URLEncoder.encode(QUERY, "UTF-8")).toByteArray()) }
             if (conn.responseCode != 200) throw IOException("server answered ${conn.responseCode}")
+            progress("Receiving streets…")
+            importStream(ctx, streets, BufferedInputStream(conn.inputStream, 64 * 1024), progress)
+        } finally {
+            conn.disconnect()
+        }
+    }
 
+    /** Reads Overpass-style JSON (elements with tags and geometry) and saves the streets. */
+    private fun importStream(ctx: Context, streets: StreetDb, input: InputStream, progress: (String) -> Unit) {
+        kotlin.run {
             val tmp = File(ctx.filesDir, "streets.geojson.tmp")
             val db = streets.writableDatabase
-            val counting = CountingStream(BufferedInputStream(conn.inputStream, 64 * 1024))
-            progress("Receiving streets…")
+            val counting = CountingStream(input)
             var ways = 0
             var points = 0L
 
@@ -143,8 +174,7 @@ object StreetImporter {
 
                                         ways++
                                         if (ways % 500 == 0) {
-                                            val mb = counting.bytes / 1_000_000.0
-                                            progress("Saving streets… ${"%,d".format(ways)} roads (${"%.1f".format(mb)} MB)")
+                                            progress("Saving streets… ${"%,d".format(ways)} roads")
                                         }
                                     }
                                     r.endArray()
@@ -176,8 +206,6 @@ object StreetImporter {
             val target = geoJsonFile(ctx)
             target.delete()
             if (!tmp.renameTo(target)) throw IOException("could not save the street map")
-        } finally {
-            conn.disconnect()
         }
     }
 
