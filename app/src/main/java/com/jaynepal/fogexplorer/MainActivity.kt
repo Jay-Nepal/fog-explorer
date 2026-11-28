@@ -66,6 +66,7 @@ class MainActivity : AppCompatActivity() {
     private var fogSource: ImageSource? = null
     private var fogDirty = false
     private var followNextFix = false
+    private var following = false
     private var tappedStreet: String? = null
     private var streetsLoadedVersion = -1
 
@@ -116,6 +117,9 @@ class MainActivity : AppCompatActivity() {
             m.uiSettings.isCompassEnabled = false
             ViewCompat.requestApplyInsets(findViewById(R.id.overlay))
             m.addOnMapClickListener { onMapTap(it) }
+            m.addOnCameraMoveStartedListener { reason ->
+                if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) following = false
+            }
             m.setStyle(Style.Builder().fromUri(STYLE_URL)) { s ->
                 style = s
                 addOurLayers(s)
@@ -217,7 +221,11 @@ class MainActivity : AppCompatActivity() {
         style?.getSourceAs<GeoJsonSource>("me")?.setGeoJson(json)
         if (followNextFix) {
             followNextFix = false
+            following = true
             map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(f.lat, f.lon), 16.5))
+        } else if (following && Tracker.tracking.value) {
+            // Keep you in view while exploring, until you pan the map yourself.
+            map?.easeCamera(CameraUpdateFactory.newLatLng(LatLng(f.lat, f.lon)), 800)
         }
     }
 
@@ -228,6 +236,7 @@ class MainActivity : AppCompatActivity() {
             followNextFix = true
             return
         }
+        following = true
         map?.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(f.lat, f.lon), 16.5))
     }
 
