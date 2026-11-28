@@ -21,6 +21,9 @@ object Tracker {
     const val MATCH_M = 20.0 // a street point counts as walked within this distance
     private const val MAX_ACCURACY_M = 30f
     private const val MAX_SPEED_MS = 50.0 // faster than this is a GPS jump, not you
+    private const val FILL_STEP_M = 10.0 // spacing of in-between points when fixes are far apart
+    private const val MAX_GAP_M = 250.0 // don't draw straight lines across longer gaps
+    private const val MAX_GAP_S = 60.0 // ...or across gaps longer than a minute
 
     data class Stats(
         val streetsReady: Boolean = false,
@@ -127,11 +130,16 @@ object Tracker {
         fix.value = Fix(lat, lon, accuracy, usable)
         if (!usable) return
 
+        // Positions to credit for this fix: the fix itself, plus the straight line
+        // back to the previous fix when they're far apart (cycling, or a short
+        // GPS dropout under a bridge), so the fog and streets have no gaps.
+        var path = doubleArrayOf(lat, lon)
         if (!lastLat.isNaN()) {
             val d = Grid.distanceM(lastLat, lastLon, lat, lon)
             val dt = maxOf(1L, time - lastT) / 1000.0
             if (d / dt > MAX_SPEED_MS) return
             if (d < 3.0) return // standing still: nothing new to record
+            if (dt <= MAX_GAP_S) path = Geo.fillGap(lastLat, lastLon, lat, lon, FILL_STEP_M, MAX_GAP_M)
         }
         lastLat = lat
         lastLon = lon
@@ -143,14 +151,18 @@ object Tracker {
         db.beginTransaction()
         try {
             db.execSQL("INSERT INTO track_point(t,lat,lon,acc) VALUES(?,?,?,?)", arrayOf<Any>(time, lat, lon, accuracy))
-            for (cell in Grid.cellsWithin(lat, lon, REVEAL_M)) {
-                if (explored.get(cell)) continue
-                explored.set(cell)
-                if (road.get(cell)) roadExplored++
-                fresh.add(cell)
-                db.execSQL("INSERT OR IGNORE INTO explored_cell(cell,t) VALUES(?,?)", arrayOf<Any>(cell, time))
+            for (k in 0 until path.size / 2) {
+                val pLat = path[2 * k]
+                val pLon = path[2 * k + 1]
+                for (cell in Grid.cellsWithin(pLat, pLon, REVEAL_M)) {
+                    if (explored.get(cell)) continue
+                    explored.set(cell)
+                    if (road.get(cell)) roadExplored++
+                    fresh.add(cell)
+                    db.execSQL("INSERT OR IGNORE INTO explored_cell(cell,t) VALUES(?,?)", arrayOf<Any>(cell, time))
+                }
+                if (pointsTotal > 0) walked += matchStreets(pLat, pLon, time, db)
             }
-            if (pointsTotal > 0) walked = matchStreets(lat, lon, time, db)
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()
@@ -218,8 +230,20 @@ object Tracker {
         val cursor = db.rawQuery("SELECT lat, lon, t FROM track_point ORDER BY id", null)
         db.beginTransaction()
         try {
+            var pLat = Double.NaN
+            var pLon = Double.NaN
+            var pT = 0L
             cursor.use { c ->
-                while (c.moveToNext()) matchStreets(c.getDouble(0), c.getDouble(1), c.getLong(2), db)
+                while (c.moveToNext()) {
+                    val lat = c.getDouble(0)
+                    val lon = c.getDouble(1)
+                    val t = c.getLong(2)
+                    val path = if (!pLat.isNaN() && (t - pT) / 1000.0 <= MAX_GAP_S)
+                        Geo.fillGap(pLat, pLon, lat, lon, FILL_STEP_M, MAX_GAP_M)
+                    else doubleArrayOf(lat, lon)
+                    for (k in 0 until path.size / 2) matchStreets(path[2 * k], path[2 * k + 1], t, db)
+                    pLat = lat; pLon = lon; pT = t
+                }
             }
             db.setTransactionSuccessful()
         } finally {

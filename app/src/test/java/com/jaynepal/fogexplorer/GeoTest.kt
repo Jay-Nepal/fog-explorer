@@ -63,6 +63,18 @@ class GeoTest {
     }
 
     @Test
+    fun fillGapCoversCyclingSpeedGaps() {
+        // Two fixes 3 s apart at 30 km/h: 25 m apart -> 3 points, the last being the fix itself.
+        val lat1 = 1.30 + 25.0 / 111_320.0
+        val pts = Geo.fillGap(1.30, 103.80, lat1, 103.80, 10.0, 250.0)
+        assertEquals(3, pts.size / 2)
+        assertEquals(lat1, pts[pts.size - 2], 1e-12)
+        // Too far apart (a GPS jump or long tunnel): only the new fix.
+        val far = Geo.fillGap(1.30, 103.80, 1.31, 103.80, 10.0, 250.0)
+        assertEquals(1, far.size / 2)
+    }
+
+    @Test
     fun jsonStringEscapes() {
         assertEquals("\"Jalan \\\"Besar\\\"\"", Geo.jsonString("Jalan \"Besar\""))
     }

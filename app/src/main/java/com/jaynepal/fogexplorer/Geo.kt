@@ -32,6 +32,24 @@ object Geo {
         return out.toDoubleArray()
     }
 
+    /**
+     * Points every [stepM] metres from (lat0, lon0) towards (lat1, lon1), excluding the
+     * start and always ending exactly at the end point. If the gap is longer than
+     * [maxGapM], only the end point is returned. Result is [lat, lon, lat, lon, ...].
+     */
+    fun fillGap(lat0: Double, lon0: Double, lat1: Double, lon1: Double, stepM: Double, maxGapM: Double): DoubleArray {
+        val d = Grid.distanceM(lat0, lon0, lat1, lon1)
+        if (d <= stepM || d > maxGapM) return doubleArrayOf(lat1, lon1)
+        val n = Math.ceil(d / stepM).toInt()
+        val out = DoubleArray(2 * n)
+        for (k in 1..n) {
+            val f = k.toDouble() / n
+            out[2 * (k - 1)] = lat0 + (lat1 - lat0) * f
+            out[2 * (k - 1) + 1] = lon0 + (lon1 - lon0) * f
+        }
+        return out
+    }
+
     /** Coordinate rounded to 6 decimals (about 10 cm) for compact GeoJSON. */
     fun fmt(v: Double): String = (Math.round(v * 1e6) / 1e6).toString()
 
