@@ -42,25 +42,31 @@ object StreetImporter {
 
     fun geoJsonFile(ctx: Context) = File(ctx.filesDir, "streets.geojson")
 
-    /** Street data packed into the app at build time (see .github/workflows/refresh-streets.yml). */
-    const val BUNDLED_ASSET = "sg-streets.json.gz"
+    /**
+     * Street data packed into the app at build time (see .github/workflows/refresh-streets.yml).
+     * The repo keeps it as sg-streets.json.gz, but Android's build tools unzip ".gz" assets
+     * and drop the extension, so inside the app it is plain sg-streets.json.
+     */
+    private const val BUNDLED_ASSET = "sg-streets.json"
 
-    fun hasBundled(ctx: Context) = try {
-        ctx.assets.open(BUNDLED_ASSET).close()
-        true
-    } catch (e: IOException) {
-        false
-    }
+    private fun openBundled(ctx: Context): InputStream? =
+        try {
+            BufferedInputStream(ctx.assets.open(BUNDLED_ASSET), 64 * 1024)
+        } catch (e: IOException) {
+            try {
+                GZIPInputStream(BufferedInputStream(ctx.assets.open("$BUNDLED_ASSET.gz"), 64 * 1024))
+            } catch (e2: IOException) {
+                null
+            }
+        }
+
+    fun hasBundled(ctx: Context) = openBundled(ctx)?.also { it.close() } != null
 
     fun run(ctx: Context, db: StreetDb, progress: (String) -> Unit) {
-        val bundled = try {
-            ctx.assets.open(BUNDLED_ASSET)
-        } catch (e: IOException) {
-            null
-        }
+        val bundled = openBundled(ctx)
         if (bundled != null) {
             progress("Unpacking Singapore streets…")
-            GZIPInputStream(BufferedInputStream(bundled, 64 * 1024)).use { importStream(ctx, db, it, progress) }
+            bundled.use { importStream(ctx, db, it, progress) }
             return
         }
 
