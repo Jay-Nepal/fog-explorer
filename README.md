@@ -14,7 +14,7 @@ Everything is stored on your phone. There are no accounts and no running costs.
 
 ## First run
 
-1. Tap **Download Singapore streets (one time)**. It fetches the street data from OpenStreetMap and takes 1–3 minutes on Wi-Fi.
+1. Tap **Download Singapore streets (one time)**. It fetches the street data from OpenStreetMap and takes 3–6 minutes on Wi-Fi (most of it is the server preparing the data).
 2. Tap **Start exploring** and allow **precise location** and notifications.
 3. Put the phone in your pocket. A notification stays up while tracking, and **Stop** is in that notification and in the app.
 4. Tap any street to see its name and how much of it you've walked.

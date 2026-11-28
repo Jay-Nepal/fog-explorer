@@ -76,7 +76,7 @@ ui tap id:exploreButton || true
 sleep 3
 { ui text id:streetsText; ui text id:areaText; ui text id:statusText; } > "$OUT/final_stats.txt" 2>&1 || true
 cat "$OUT/final_stats.txt"
-adb logcat -d > "$OUT/logcat.txt"
+adb logcat -d | grep -iE "fogexplorer|maplibre|mbgl|AndroidRuntime|ExploreService" > "$OUT/logcat.txt" || true
 adb logcat -d -b crash > "$OUT/crashes.txt" || true
 echo "crash log lines: $(wc -l < "$OUT/crashes.txt")"
 exit 0

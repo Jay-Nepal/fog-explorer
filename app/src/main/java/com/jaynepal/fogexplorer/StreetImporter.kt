@@ -64,7 +64,7 @@ object StreetImporter {
     private class RawWay(val id: Long, val name: String, val highway: String, val lats: DoubleArray, val lons: DoubleArray)
 
     private fun importFrom(ctx: Context, streets: StreetDb, url: String, progress: (String) -> Unit) {
-        progress("Downloading Singapore streets from OpenStreetMap… this can take a minute")
+        progress("Asking OpenStreetMap for Singapore's streets… the server takes 2–5 minutes to prepare them")
         val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             doOutput = true
@@ -80,6 +80,7 @@ object StreetImporter {
             val tmp = File(ctx.filesDir, "streets.geojson.tmp")
             val db = streets.writableDatabase
             val counting = CountingStream(BufferedInputStream(conn.inputStream, 64 * 1024))
+            progress("Receiving streets…")
             var ways = 0
             var points = 0L
 
