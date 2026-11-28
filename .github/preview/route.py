@@ -32,25 +32,31 @@ start = db.execute(
 
 route = points(start[0])
 used = {start[0]}
-while len(route) < TARGET:
+current = start[0]
+for _ in range(60):
+    if len(route) >= TARGET:
+        break
     end = route[-1]
     nearby = db.execute(
         "SELECT way_id, seq, lat, lon FROM street_point WHERE lat BETWEEN ? AND ? AND lon BETWEEN ? AND ?",
-        (end[0] - 0.0002, end[0] + 0.0002, end[1] - 0.0002, end[1] + 0.0002),
+        (end[0] - 0.00015, end[0] + 0.00015, end[1] - 0.00015, end[1] + 0.00015),
     ).fetchall()
     best = None
     for way, seq, lat, lon in nearby:
-        if way in used or dist(end, (lat, lon)) > 20:
+        if way == current or dist(end, (lat, lon)) > 15:
             continue
         pts = points(way)
         forward, backward = pts[seq:], pts[: seq + 1][::-1]
         leg = forward if len(forward) >= len(backward) else backward
-        if len(leg) >= 5 and (best is None or len(leg) > len(best[1])):
-            best = (way, leg)
+        # Prefer streets not walked yet, then longer ones.
+        score = (way not in used, len(leg))
+        if len(leg) >= 2 and (best is None or score > best[0]):
+            best = (score, way, leg)
     if best is None:
         break
-    used.add(best[0])
-    route += best[1]
+    _, current, leg = best
+    used.add(current)
+    route += leg[1:]
 
 route = route[:TARGET]
 with open(sys.argv[2], "w") as f:
