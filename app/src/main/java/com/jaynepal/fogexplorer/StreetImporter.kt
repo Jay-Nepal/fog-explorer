@@ -34,7 +34,8 @@ object StreetImporter {
         way(area.sg)["highway"]["name"]
           ["highway"!~"^(motorway|motorway_link|trunk_link|construction|proposed|raceway|bus_guideway|busway|elevator|steps|platform|corridor|bridleway|footway|path|cycleway|track|via_ferrata)$"]
           ["access"!~"^(private|no)$"]
-          ["foot"!~"^no$"];
+          ["foot"!~"^no$"]
+          ["area"!="yes"];
         out tags geom;
     """.trimIndent()
 
