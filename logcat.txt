@@ -1,0 +1,166 @@
+12-01 21:32:12.789   521   571 V BackupManagerService: [UserID:0] restoreAtInstall pkg=com.jaynepal.fogexplorer token=1 restoreSet=0
+12-01 21:32:13.151   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{8dd569 com.google.android.youtube/10139} BLOCKED
+12-01 21:32:13.153   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{84a271c com.google.android.googlequicksearchbox/10131} BLOCKED
+12-01 21:32:13.153   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{b255f25 com.google.android.as/10125} BLOCKED
+12-01 21:32:13.154   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{d84f8fa com.google.android.gm/10141} BLOCKED
+12-01 21:32:13.154   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{d65eab com.google.android.devicelockcontroller/10189} BLOCKED
+12-01 21:32:13.154   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{f609908 com.google.android.dialer/10128} BLOCKED
+12-01 21:32:13.154   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{ef1c8a1 com.google.android.contacts/10155} BLOCKED
+12-01 21:32:13.154   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{599aac6 com.google.android.partnersetup/10124} BLOCKED
+12-01 21:32:13.154   521   571 I AppsFilter: interaction: PackageSetting{e353bf0 com.jaynepal.fogexplorer/10192} -> PackageSetting{f9a3a87 com.google.android.apps.youtube.music/10156} BLOCKED
+12-01 21:32:13.155   827   827 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.jaynepal.fogexplorer, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-01 21:32:13.210   521   795 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.jaynepal.fogexplorer, mAppProcessToken='null'}
+12-01 21:32:13.382  1039  1039 D CarrierSvcBindHelper: onPackageAdded: com.jaynepal.fogexplorer
+12-01 21:32:13.384  1039  1295 D ImsResolver: maybeAddedImsService, packageName: com.jaynepal.fogexplorer
+12-01 21:32:13.987   521   904 V SplashScreenExceptionList: SplashScreen checking exception for package com.jaynepal.fogexplorer (target sdk:35) -> false
+12-01 21:32:13.993   521   904 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.jaynepal.fogexplorer/.MainActivity} with LAUNCH_SINGLE_TOP from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-01 21:32:14.002   825   856 V WindowManagerShell: Transition requested: android.os.BinderProxy@64c6443 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.jaynepal.fogexplorer/.MainActivity } baseActivity=ComponentInfo{com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity} topActivity=ComponentInfo{com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity} origActivity=null realActivity=ComponentInfo{com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity} numActivities=1 lastActiveTime=38057 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3e54ac0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{5e783f9 com.jaynepal.fogexplorer.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 21:32:14.079   521  1841 D CoreBackPreview: Window{43bd53c u0 Splash Screen com.jaynepal.fogexplorer}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2b888c3, mPriority=0, mIsAnimationCallback=false}
+12-01 21:32:14.408   521   549 I ActivityManager: Start proc 3357:com.jaynepal.fogexplorer/u0a192 for next-top-activity {com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity}
+12-01 21:32:14.438  3357  3357 I pal.fogexplorer: Late-enabling -Xcheck:jni
+12-01 21:32:14.502  3357  3357 I pal.fogexplorer: Using CollectorTypeCC GC.
+12-01 21:32:14.504  3357  3357 W pal.fogexplorer: Unexpected CPU variant for x86: x86_64.
+12-01 21:32:14.504  3357  3357 W pal.fogexplorer: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-01 21:32:14.784  3357  3357 W ziparchive: Unable to open '/data/app/~~5Fb-siwlxD73JgJPrsxtUA==/com.jaynepal.fogexplorer-D2idO4bMC8plxsP3AeCBsQ==/base.dm': No such file or directory
+12-01 21:32:14.784  3357  3357 W ziparchive: Unable to open '/data/app/~~5Fb-siwlxD73JgJPrsxtUA==/com.jaynepal.fogexplorer-D2idO4bMC8plxsP3AeCBsQ==/base.dm': No such file or directory
+12-01 21:32:14.981  3357  3357 D nativeloader: Configuring clns-6 for other apk /data/app/~~5Fb-siwlxD73JgJPrsxtUA==/com.jaynepal.fogexplorer-D2idO4bMC8plxsP3AeCBsQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~5Fb-siwlxD73JgJPrsxtUA==/com.jaynepal.fogexplorer-D2idO4bMC8plxsP3AeCBsQ==/lib/x86_64:/data/app/~~5Fb-siwlxD73JgJPrsxtUA==/com.jaynepal.fogexplorer-D2idO4bMC8plxsP3AeCBsQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.jaynepal.fogexplorer
+12-01 21:32:15.033  3357  3357 V GraphicsEnvironment: ANGLE GameManagerService for com.jaynepal.fogexplorer: false
+12-01 21:32:15.033  3357  3357 V GraphicsEnvironment: com.jaynepal.fogexplorer is not listed in per-application setting
+12-01 21:32:15.106   521   538 V WindowManager: Sent Transition #7 createdAt=12-01 21:32:13.727 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.jaynepal.fogexplorer/.MainActivity } baseActivity=ComponentInfo{com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity} topActivity=ComponentInfo{com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity} origActivity=null realActivity=ComponentInfo{com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity} numActivities=1 lastActiveTime=38057 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{afdf0e8 Task{e788f45 #8 type=standard A=10192:com.jaynepal.fogexplorer}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{8f67301 com.jaynepal.fogexplorer.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-01 21:32:15.107   521   538 V WindowManager:     info={id=7 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{afdf0e8 Task{e788f45 #8 type=standard A=10192:com.jaynepal.fogexplorer}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x1c6b048 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{bbf75a6 Task{c95162e #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x705d417 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-01 21:32:15.344  3357  3357 W pal.fogexplorer: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-01 21:32:15.353  3357  3357 W pal.fogexplorer: Accessing hidden field Landroid/graphics/Typeface;->sSystemFontMap:Ljava/util/Map; (unsupported, reflection, allowed)
+12-01 21:32:15.558   521  1388 D CoreBackPreview: Window{4d25398 u0 com.jaynepal.fogexplorer/com.jaynepal.fogexplorer.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@654e257, mPriority=0, mIsAnimationCallback=false}
+12-01 21:32:15.658  1039  1039 D CarrierSvcBindHelper: onPackageModified: com.jaynepal.fogexplorer
+12-01 21:32:15.682  1039  1295 D ImsResolver: maybeAddedImsService, packageName: com.jaynepal.fogexplorer
+12-01 21:32:15.700  3357  3523 I Mbgl-EGLConfigChooser: In emulator: false
+12-01 21:32:16.237  3357  3357 V Mbgl-ConnectivityReceiver: connected - true
+12-01 21:32:16.316   521   538 W ziparchive: Unable to open '/data/app/~~5Fb-siwlxD73JgJPrsxtUA==/com.jaynepal.fogexplorer-D2idO4bMC8plxsP3AeCBsQ==/base.dm': No such file or directory
+12-01 21:32:16.319  3357  3588 I Mbgl    : {RenderThread 52}[General]: GPU Identifier: Android Emulator OpenGL ES Translator (Google SwiftShader)
+12-01 21:32:16.495   521   538 I ActivityTaskManager: Displayed com.jaynepal.fogexplorer/.MainActivity for user 0: +2s584ms
+12-01 21:32:16.558   521  1676 W InputManager-JNI: Input channel object '43bd53c Splash Screen com.jaynepal.fogexplorer (client)' was disposed without first being removed with the input manager!
+12-01 21:32:16.595   521  2494 I ImeTracker: com.jaynepal.fogexplorer:6df486e1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-01 21:32:16.595   521  2494 I ImeTracker: com.jaynepal.fogexplorer:6df486e1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-01 21:32:16.763  3357  3443 W pal.fogexplorer: Verification of void okhttp3.CipherSuite.<clinit>() took 222.547ms (6726.65 bytecodes/s) (15320B approximate peak alloc)
+12-01 21:32:16.912  1530  1530 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.jaynepal.fogexplorer fieldId=0 fieldName=null extras=null}, false)
+12-01 21:32:17.295  1605  1605 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.jaynepal.fogexplorer], userId:[0], reason:[package is added.].
+12-01 21:32:17.483  3357  3597 W pal.fogexplorer: Verification of long okhttp3.internal.http2.Http2Stream$FramingSource.read(okio.Buffer, long) took 111.039ms (2305.49 bytecodes/s) (7144B approximate peak alloc)
+12-01 21:32:17.557  3357  3597 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:17.658  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/styles/liberty). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:18.253  3357  3708 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:18.311  3357  3597 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:18.311  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/sprites/ofm_f384/ofm@2x.png). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:18.312  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:18.315  3357  3707 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:18.316  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/sprites/ofm_f384/ofm@2x.json). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:18.736  3357  3707 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:18.995  3357  3597 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.006  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/7/100/63.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.007  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/11/1614/1016.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.133  3357  3708 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.160  3357  3597 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.168  3357  3707 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.187  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/11/1615/1015.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.188  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/11/1615/1016.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.188  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/11/1614/1015.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.362  3357  3767 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.365  3357  3766 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.368  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/11/1615/1017.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.377  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/11/1614/1017.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.463  3357  3766 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.468  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.500  3357  3767 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.501  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.506  3357  3707 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:32:19.508  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:32:19.856   521   898 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{389765d com.google.android.gm/10141} BLOCKED
+12-01 21:32:21.023   521  1868 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{96454c1 com.google.android.settings.intelligence/10118} BLOCKED
+12-01 21:32:21.128   521  2493 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{5fe921c com.google.android.settings.intelligence/10118} BLOCKED
+12-01 21:32:21.406  3357  3991 D ProfileInstaller: Installing profile for com.jaynepal.fogexplorer
+12-01 21:32:21.512   521   548 W ProcessStats: Tracking association SourceState{e863fe8 com.jaynepal.fogexplorer/10192 BTop #2233} whose proc state 2 is better than process ProcessState{ba1bd7c com.google.android.gms.persistent/10132 pkg=com.google.android.gms} proc state 4 (18604 skipped)
+12-01 21:32:22.632  1605  1605 I AiAiEcho: AppFetcherImpl onPackageChanged com.jaynepal.fogexplorer.
+12-01 21:32:22.633  1605  2396 I AiAiEcho: AppIndexer Package:[com.jaynepal.fogexplorer] UserProfile:[0] Enabled:[true].
+12-01 21:32:22.633  1605  2396 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.jaynepal.fogexplorer], userId:[0], reason:[package is updated.].
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{37b984c com.google.android.googlequicksearchbox/10131} BLOCKED
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{acf3095 com.android.camera2/10146} BLOCKED
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{34345aa com.google.android.gm/10141} BLOCKED
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{e5aa59b com.google.android.devicelockcontroller/10189} BLOCKED
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{befed38 com.google.android.rkpdapp/10184} BLOCKED
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{bf4111 com.google.android.contacts/10155} BLOCKED
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{b681276 com.google.android.settings.intelligence/10118} BLOCKED
+12-01 21:32:23.425   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{f200f1d com.google.android.projection.gearhead/10123} BLOCKED
+12-01 21:32:24.720  3357  3386 I pal.fogexplorer: Background concurrent copying GC freed 541273(15MB) AllocSpace objects, 18(1500KB) LOS objects, 49% free, 4675KB/9351KB, paused 1.845ms,679us total 207.041ms
+12-01 21:32:32.875  1446  4497 I BlockstoreStorage: Clearing Blockstore Data for package com.jaynepal.fogexplorer [CONTEXT service_id=258 ]
+12-01 21:32:32.925  1400  4649 I FontLog : Package com.jaynepal.fogexplorer has no metadata [CONTEXT service_id=132 ]
+12-01 21:32:33.453   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{39cd724 com.google.android.googlequicksearchbox/10131} BLOCKED
+12-01 21:32:33.453   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{d2cc28d com.google.android.apps.messaging/10129} BLOCKED
+12-01 21:32:45.128   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{ebcbcc0 com.google.android.youtube/10139} BLOCKED
+12-01 21:32:45.128   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{45f0df9 com.google.android.apps.messaging/10129} BLOCKED
+12-01 21:32:45.128   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{a51013e com.google.android.as/10125} BLOCKED
+12-01 21:32:45.128   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{b60fc5d com.google.android.apps.maps/10154} BLOCKED
+12-01 21:32:45.541  5035  5035 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:32:45.589  5035  5035 I AndroidRuntime: Using default boot image
+12-01 21:32:45.589  5035  5035 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:32:45.851  5035  5035 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:32:47.327  3357  3386 I pal.fogexplorer: Background concurrent copying GC freed 200924(4863KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4592KB/9184KB, paused 5.389ms,464us total 33.329ms
+12-01 21:32:51.155   521  2758 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{a30848b com.google.android.settings.intelligence/10118} BLOCKED
+12-01 21:32:51.504  3357  3386 W pal.fogexplorer: Suspending all threads took: 15.747ms
+12-01 21:32:51.508  3357  3386 I pal.fogexplorer: Background concurrent copying GC freed 7530(251KB) AllocSpace objects, 6(3944KB) LOS objects, 42% free, 32MB/56MB, paused 17us,15.822ms total 36.341ms
+12-01 21:32:51.922  3357  3386 I pal.fogexplorer: Background concurrent copying GC freed 518(56KB) AllocSpace objects, 4(59MB) LOS objects, 49% free, 4782KB/9565KB, paused 12us,14us total 249.189ms
+12-01 21:32:52.409  5035  5035 D AndroidRuntime: Shutting down VM
+12-01 21:32:53.576  5193  5193 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:32:53.599  5193  5193 I AndroidRuntime: Using default boot image
+12-01 21:32:53.599  5193  5193 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:32:53.871  5193  5193 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:32:54.985  5193  5193 D AndroidRuntime: Shutting down VM
+12-01 21:32:56.185   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{3a5ce06 com.google.android.as/10125} BLOCKED
+12-01 21:32:56.185   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{102bcc7 com.google.android.contacts/10155} BLOCKED
+12-01 21:32:56.372  5257  5257 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:32:56.394  5257  5257 I AndroidRuntime: Using default boot image
+12-01 21:32:56.395  5257  5257 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:32:56.897  5257  5257 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:32:57.676   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{6d14c3f com.google.android.contacts/10155} BLOCKED
+12-01 21:32:57.963  5257  5257 D AndroidRuntime: Shutting down VM
+12-01 21:32:58.061  3357  3386 I pal.fogexplorer: NativeAlloc concurrent copying GC freed 1220(172KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 4798KB/9596KB, paused 628us,15us total 120.866ms
+12-01 21:33:08.568   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{7d7aafa com.google.android.contacts/10155} BLOCKED
+12-01 21:33:08.730  5826  5826 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:33:08.736  5826  5826 I AndroidRuntime: Using default boot image
+12-01 21:33:08.736  5826  5826 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:33:08.876  5826  5826 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:33:09.934  5826  5826 D AndroidRuntime: Shutting down VM
+12-01 21:33:10.947   521   535 I ActivityManager: Background started FGS: Allowed [callingPackage: com.jaynepal.fogexplorer; callingUid: 10192; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.jaynepal.fogexplorer/.ExploreService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:35; callerTargetSdkVersion:35; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-01 21:33:16.062   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{f834cc3 com.google.android.contacts/10155} BLOCKED
+12-01 21:33:16.999  3357  3707 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:33:17.350  3357  3767 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:33:17.363  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/12/3229/2033.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:33:17.426  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/backup_planet/20261122_124456_pt/14/12917/8132.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:33:17.881  3357  3767 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:33:17.910  3357  3707 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:33:17.919  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/8192-8447.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:33:17.939  3357  3766 V Mbgl-HttpRequest: [HTTP] Request was successful (code = 200).
+12-01 21:33:17.948  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/1024-1279.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:33:17.952  3357  3443 D Mbgl-HttpRequest: [HTTP] This request was cancelled (https://tiles.openfreemap.org/fonts/Noto%20Sans%20Italic/768-1023.pbf). This is expected for tiles that were being prefetched but are no longer needed for the map to render.
+12-01 21:33:24.739   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{24594c1 com.google.android.googlequicksearchbox/10131} BLOCKED
+12-01 21:33:30.356   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{e1c6ba3 com.google.android.contacts/10155} BLOCKED
+12-01 21:34:04.430   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{a407d02 com.google.android.contacts/10155} BLOCKED
+12-01 21:34:14.328   521   571 I AppsFilter: interaction: PackageSetting{8fb834 com.jaynepal.fogexplorer/10192} -> PackageSetting{f5e717 com.google.android.contacts/10155} BLOCKED
+12-01 21:36:17.549  6997  6997 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:36:17.563  6997  6997 I AndroidRuntime: Using default boot image
+12-01 21:36:17.563  6997  6997 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:36:17.706  6997  6997 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:36:18.734  6997  6997 D AndroidRuntime: Shutting down VM
+12-01 21:36:22.631  7020  7020 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:36:22.634  7020  7020 I AndroidRuntime: Using default boot image
+12-01 21:36:22.634  7020  7020 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:36:22.683  7020  7020 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:36:23.700  7020  7020 D AndroidRuntime: Shutting down VM
+12-01 21:36:24.579  7039  7039 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:36:24.581  7039  7039 I AndroidRuntime: Using default boot image
+12-01 21:36:24.581  7039  7039 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:36:24.635  7039  7039 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:36:25.664  7039  7039 D AndroidRuntime: Shutting down VM
+12-01 21:36:26.587  7061  7061 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-01 21:36:26.590  7061  7061 I AndroidRuntime: Using default boot image
+12-01 21:36:26.590  7061  7061 I AndroidRuntime: Leaving lock profiling enabled
+12-01 21:36:26.647  7061  7061 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-01 21:36:27.668  7061  7061 D AndroidRuntime: Shutting down VM
